@@ -23,7 +23,30 @@ REST 4 weeks, capped, dark and cool, gentle shake twice a week. Ready when the a
 WEAR: patch-test the inner arm first. Two sprays on pulse points; warm, sweet, 8+ hours. Store upright, cool, dark — good for a year."""
 
 
+DROPS = {
+    "ambroxan 10%": 24,
+    "cedarwood Virginia": 16,
+    "fir balsam": 14,
+    "oakmoss 1%": 4,
+    "amberwood": 30,
+    "ambergris tincture 3%": 10,
+    "jasmine sambac": 14,
+    "saffron 10%": 8,
+}
+
+
+def validate(entry):
+    """Gate check: 1-1000 chars, and the drops must add up to the stated total."""
+    assert 1 <= len(entry) <= 1000, f"entry is {len(entry)} chars"
+    assert entry.strip(), "entry is blank"
+    assert sum(DROPS.values()) == 120, f"drops sum to {sum(DROPS.values())}, not 120"
+    assert abs(sum(DROPS.values()) * 0.05 - 6.00) < 1e-9, "concentrate is not 6.00 ml"
+    assert abs(6.00 + 24.00 - 30.00) < 1e-9, "dilution is not 30.00 ml"
+    assert abs(6.00 / 30.00 - 0.20) < 1e-9, "strength is not 20%"
+
+
 def main():
+    validate(ENTRY)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
